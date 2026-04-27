@@ -130,7 +130,128 @@ function applyConfig() {
 // Run config injection immediately (config.js loaded before this file)
 applyConfig();
 
-// Navbar Scroll Effect
+// ============================================
+// HERO CINEMATIC SLIDER
+// ============================================
+(function initHeroSlider() {
+  const C        = BUSINESS_CONFIG;
+  const images   = C.heroImages   || [];
+  const interval = C.sliderInterval || 4000;
+
+  if (!images.length) return;
+
+  const slider      = document.getElementById('hero-slider');
+  const dotsWrap    = document.getElementById('hero-dots');
+  const progressBar = document.getElementById('hero-progress-bar');
+  const currentEl   = document.getElementById('hero-slide-current');
+  const totalEl     = document.getElementById('hero-slide-total');
+
+  if (!slider) return;
+
+  // ── Build slides ──────────────────────────
+  images.forEach((img, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'hero-slide' + (i === 0 ? ' active' : '');
+    slide.innerHTML = `<img src="${img.url}" alt="${img.alt}" loading="${i === 0 ? 'eager' : 'lazy'}">`;
+    slider.appendChild(slide);
+  });
+
+  // ── Build dots ────────────────────────────
+  if (dotsWrap) {
+    images.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+    });
+  }
+
+  // ── Update total counter ──────────────────
+  if (totalEl) totalEl.textContent = String(images.length).padStart(2, '0');
+
+  // ── State ─────────────────────────────────
+  let current   = 0;
+  let timer     = null;
+  let progTimer = null;
+  let isPaused  = false;
+
+  const slides  = slider.querySelectorAll('.hero-slide');
+  const dots    = dotsWrap ? dotsWrap.querySelectorAll('.hero-dot') : [];
+
+  // ── Go to slide N ─────────────────────────
+  function goTo(n) {
+    // Remove active from current slide
+    slides[current].classList.remove('active');
+    if (dots[current]) dots[current].classList.remove('active');
+
+    current = (n + images.length) % images.length;
+
+    // Translate the track
+    slider.style.transform = `translateX(-${current * 100}%)`;
+
+    // Activate new slide (triggers Ken Burns)
+    slides[current].classList.add('active');
+    if (dots[current]) dots[current].classList.add('active');
+
+    // Update counter
+    if (currentEl) currentEl.textContent = String(current + 1).padStart(2, '0');
+
+    // Restart progress bar
+    startProgress();
+  }
+
+  // ── Progress bar animation ─────────────────
+  function startProgress() {
+    if (!progressBar) return;
+    clearTimeout(progTimer);
+    progressBar.style.transition = 'none';
+    progressBar.style.width = '0%';
+
+    // Force reflow then animate
+    void progressBar.offsetWidth;
+    progressBar.style.transition = `width ${interval}ms linear`;
+    progressBar.style.width = '100%';
+  }
+
+  // ── Auto-advance ──────────────────────────
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (!isPaused) goTo(current + 1);
+    }, interval);
+  }
+
+  // ── Pause on hover ────────────────────────
+  const heroSection = document.getElementById('home');
+  if (heroSection) {
+    heroSection.addEventListener('mouseenter', () => { isPaused = true; });
+    heroSection.addEventListener('mouseleave', () => { isPaused = false; });
+  }
+
+  // ── Touch / swipe support ─────────────────
+  let touchStartX = 0;
+  slider.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+
+  slider.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+  }, { passive: true });
+
+  // ── Keyboard navigation ───────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') goTo(current + 1);
+    if (e.key === 'ArrowLeft')  goTo(current - 1);
+  });
+
+  // ── Init ──────────────────────────────────
+  goTo(0);
+  startTimer();
+})();
+
+
 const navbar = document.querySelector('.navbar');
 const navLinks = document.querySelectorAll('.nav-link');
 const navHamburger = document.querySelector('.nav-hamburger');

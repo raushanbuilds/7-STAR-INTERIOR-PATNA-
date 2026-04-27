@@ -16,6 +16,33 @@ const BUSINESS_CONFIG = {
   heroHeading:     "Interiors composed with the <em>quiet confidence</em> of a well-made home.",
   heroSubtext:     "7 Star Interior is a Patna-based studio designing residences, kitchens and workplaces with considered materials, precise craft and end-to-end turnkey delivery.",
 
+  // ── Hero Slider Images ─────────────────────
+  // 5 dark, luxury, architectural interior images
+  // Replace any URL with your own photo to update the slide
+  sliderInterval: 4000, // ms each slide is visible (4 seconds)
+  heroImages: [
+    {
+      url: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=95&fit=crop",
+      alt: "Dark luxury living room with walnut wood and marble"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1920&q=95&fit=crop",
+      alt: "Minimalist dark bedroom with warm ambient lighting"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1920&q=95&fit=crop",
+      alt: "Charcoal and marble kitchen with gold accents"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=95&fit=crop",
+      alt: "Elegant dark study with architectural lighting"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1920&q=95&fit=crop",
+      alt: "Premium open-plan interior with statement lighting"
+    }
+  ],
+
   // ── About Section ─────────────────────────
   aboutHeading:    "A Patna studio that treats every home like a quiet work of architecture.",
   aboutPara1:      "For over a decade, 7 Star Interior has been designing interiors across Bihar — from intimate apartments and family homes to modular kitchens and executive workspaces. Our approach is quiet and considered: we start with how you live, and let the materials, light and proportion follow.",

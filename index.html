@@ -41,28 +41,42 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section — Cinematic Slider -->
     <section class="hero" id="home">
-        <div class="hero-panels">
-            <div class="hero-panel-left">
-                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1400&q=90&fit=crop" alt="Interior Design">
-            </div>
-            <div class="hero-panel-right">
-                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=90&fit=crop" alt="Design Process">
-            </div>
+
+        <!-- Slider track: slides injected by script.js from config.js -->
+        <div class="hero-slider" id="hero-slider">
+            <!-- slides populated dynamically -->
         </div>
-        
+
+        <!-- Cinematic dark gradient overlay -->
+        <div class="hero-overlay"></div>
+
+        <!-- Slide progress bar -->
+        <div class="hero-progress-bar" id="hero-progress-bar"></div>
+
+        <!-- Centered typography -->
         <div class="hero-content">
             <div class="eyebrow" id="hero-eyebrow">INTERIOR DESIGN STUDIO · PATNA</div>
             <h1 id="hero-heading">Interiors composed with the <em>quiet confidence</em> of a well-made home.</h1>
-            <p class="hero-subtext" id="hero-subtext">7 Star Interior is a Patna-based studio designing residences, kitchens and workplaces with considered materials, precise craft and end-to-end furnkey delivery.</p>
-            
+            <p class="hero-subtext" id="hero-subtext">7 Star Interior is a Patna-based studio designing residences, kitchens and workplaces with considered materials, precise craft and end-to-end turnkey delivery.</p>
+
             <div class="hero-ctas">
                 <button class="cta-primary">Book Free Consultation →</button>
                 <button class="cta-secondary">View Portfolio</button>
             </div>
         </div>
-        
+
+        <!-- Slide counter dots — injected by script.js -->
+        <div class="hero-dots" id="hero-dots"></div>
+
+        <!-- Slide number indicator (current / total) -->
+        <div class="hero-slide-counter">
+            <span id="hero-slide-current">01</span>
+            <span class="hero-slide-sep"></span>
+            <span id="hero-slide-total">05</span>
+        </div>
+
         <div class="scroll-indicator">
             <span>SCROLL TO EXPLORE</span>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
